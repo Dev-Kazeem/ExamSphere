@@ -17,7 +17,7 @@ class Exam(models.Model):
     )
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
-    code = models.CharField(max_length=100, blank=True, null=True)
+    code = models.CharField(max_length=100, blank=True)
 
     duration_minutes = models.PositiveIntegerField(
         default=30, help_text="Time allowed to complete the exam, in minutes."
