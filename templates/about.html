@@ -1,0 +1,896 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | ExamSphere</title>
+    <meta name="description" content="Discover ExamSphere, a digital examination and learning platform built for students, teachers, institutions and JAMB candidates.">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary: #0f172a;
+            --text: #475569;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: var(--secondary);
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            padding: 17px 0;
+            background: rgba(255,255,255,.96);
+            box-shadow: 0 2px 15px rgba(15,23,42,.04);
+        }
+
+        .navbar-brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .brand-icon {
+            background: var(--primary);
+            color: white;
+            padding: 9px;
+            border-radius: 10px;
+            margin-right: 7px;
+        }
+
+        .nav-link {
+            color: #475569;
+            font-weight: 500;
+            margin: 0 9px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .btn-primary-custom {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 23px;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: .3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+        .hero {
+            padding: 100px 0 90px;
+            background:
+                radial-gradient(circle at 90% 20%, #e0e7ff 0, transparent 30%),
+                linear-gradient(135deg, #f8faff, #eef2ff);
+            position: relative;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 9px 15px;
+            border-radius: 30px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--text);
+            font-size: 17px;
+            line-height: 1.9;
+            max-width: 550px;
+            margin-bottom: 30px;
+        }
+
+        .hero-visual {
+            background: linear-gradient(145deg, #4f46e5, #312e81);
+            border-radius: 25px;
+            padding: 35px;
+            min-height: 350px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(79,70,229,.2);
+        }
+
+        .hero-visual::before,
+        .hero-visual::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+        }
+
+        .hero-visual::before {
+            width: 250px;
+            height: 250px;
+            top: -80px;
+            right: -60px;
+        }
+
+        .hero-visual::after {
+            width: 180px;
+            height: 180px;
+            bottom: -90px;
+            left: -50px;
+        }
+
+        .exam-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            position: relative;
+            z-index: 1;
+            max-width: 350px;
+            margin: 30px auto;
+            box-shadow: 0 15px 35px rgba(0,0,0,.1);
+        }
+
+        .exam-card .icon-box {
+            background: #eef2ff;
+            color: var(--primary);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .progress {
+            height: 8px;
+            border-radius: 20px;
+            background: #e2e8f0;
+        }
+
+        .progress-bar {
+            background: var(--primary);
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            padding: 85px 0;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .section-heading {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+        }
+
+        .section-description {
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* ABOUT */
+        .about-icon {
+            width: 60px;
+            height: 60px;
+            background: #eef2ff;
+            color: var(--primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        /* MISSION AND VISION */
+        .purpose-card {
+            padding: 35px;
+            border-radius: 18px;
+            height: 100%;
+            border: 1px solid var(--border);
+            transition: .3s;
+        }
+
+        .purpose-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(15,23,42,.07);
+        }
+
+        .purpose-card h4 {
+            font-weight: 750;
+            margin-bottom: 15px;
+        }
+
+        /* SERVICES */
+        .services-section {
+            background: var(--light);
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            height: 100%;
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: #c7d2fe;
+            box-shadow: 0 15px 35px rgba(79,70,229,.08);
+        }
+
+        .service-card h5 {
+            font-weight: 750;
+            margin: 20px 0 12px;
+        }
+
+        .service-card p {
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 13px;
+            background: #eef2ff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        /* WHY CHOOSE US */
+        .why-item {
+            display: flex;
+            gap: 17px;
+            margin-bottom: 28px;
+        }
+
+        .why-item i {
+            color: var(--primary);
+            background: #eef2ff;
+            padding: 13px;
+            border-radius: 12px;
+            height: 45px;
+        }
+
+        .why-item h6 {
+            font-weight: 750;
+            margin-bottom: 7px;
+        }
+
+        .why-item p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* VALUES */
+        .values-section {
+            background: #f8fafc;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .value-card i {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .value-card h6 {
+            font-weight: 750;
+        }
+
+        .value-card p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 75px 0;
+        }
+
+        .cta-box {
+            background: linear-gradient(120deg, #3730a3, #4f46e5);
+            border-radius: 22px;
+            padding: 65px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-box h2 {
+            font-size: 35px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .cta-box p {
+            color: #e0e7ff;
+            margin-bottom: 28px;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary-dark);
+            padding: 13px 25px;
+            border-radius: 9px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-white:hover {
+            background: #eef2ff;
+            color: var(--primary-dark);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 65px 0 25px;
+        }
+
+        footer h5, footer h6 {
+            color: white;
+            font-weight: 750;
+        }
+
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            margin-top: 40px;
+            padding-top: 22px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 768px) {
+            .hero {
+                padding: 70px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-visual {
+                margin-top: 35px;
+                min-height: 300px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .section-heading {
+                font-size: 29px;
+            }
+
+            .cta-box h2 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-graduation-cap brand-icon"></i>ExamSphere
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#values">Our Values</a></li>
+                <li class="nav-item ms-lg-3">
+                    <a href="/accounts/login/" class="btn-primary-custom">Get Started</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<header class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <span class="hero-label">ABOUT EXAMSPHERE</span>
+
+                <h1>
+                    Empowering Education Through
+                    <span>Smart Assessment.</span>
+                </h1>
+
+                <p>
+                    We are building a smarter digital examination experience
+                    that connects students, teachers, institutions and
+                    organizations through technology.
+                </p>
+
+                <a href="#about" class="btn-primary-custom">
+                    Discover Our Story <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <div class="exam-card">
+                        <div class="icon-box">
+                            <i class="fas fa-file-circle-check"></i>
+                        </div>
+
+                        <h5 class="fw-bold">Online Examination</h5>
+                        <p class="text-muted small">A smarter way to assess knowledge.</p>
+
+                        <div class="d-flex justify-content-between small mb-2">
+                            <span>Examination Progress</span>
+                            <strong>75%</strong>
+                        </div>
+
+                        <div class="progress mb-4">
+                            <div class="progress-bar" style="width:75%"></div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fas fa-clock text-primary"></i>
+                            <span class="small text-muted">Smart examination timing</span>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2 mt-3">
+                            <i class="fas fa-chart-line text-primary"></i>
+                            <span class="small text-muted">Performance tracking</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- WHO WE ARE -->
+<section id="about">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <span class="section-label">WHO WE ARE</span>
+                <h2 class="section-heading">
+                    Redefining the Digital Examination Experience.
+                </h2>
+
+                <p class="section-description">
+                    ExamSphere is an innovative online examination and
+                    learning platform designed to make assessments more
+                    accessible, efficient and organized.
+                </p>
+
+                <p class="section-description">
+                    Our platform provides students with opportunities to
+                    prepare for examinations while giving teachers,
+                    institutions and organizations the tools to create,
+                    manage and conduct assessments digitally.
+                </p>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="row g-4">
+                    <div class="col-sm-6">
+                        <div class="purpose-card">
+                            <div class="about-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h4>Our Mission</h4>
+                            <p class="section-description">
+                                To simplify digital examinations and improve
+                                learning experiences through accessible,
+                                reliable and user-friendly technology.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="purpose-card">
+                            <div class="about-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h4>Our Vision</h4>
+                            <p class="section-description">
+                                To become a trusted digital assessment
+                                platform connecting learners and educational
+                                institutions across the world.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-label">WHAT WE OFFER</span>
+            <h2 class="section-heading">One Platform. Multiple Opportunities.</h2>
+            <p class="section-description mx-auto" style="max-width:650px">
+                ExamSphere brings together the essential tools needed for
+                modern examination management and student preparation.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h5>College Students</h5>
+                    <p>
+                        Access examination opportunities, practise questions
+                        and participate in organized online assessments.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h5>JAMB Preparation</h5>
+                    <p>
+                        Prepare for the UTME with practice examinations,
+                        learning resources and tools designed to support
+                        effective preparation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h5>Teachers & Educators</h5>
+                    <p>
+                        Create, organize and manage examinations while
+                        evaluating student performance through digital tools.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h5>Educational Institutions</h5>
+                    <p>
+                        Register institutions, manage examination activities
+                        and organize assessment processes using the platform.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h5>Organizations</h5>
+                    <p>
+                        Provide organizations with digital examination
+                        management tools for their assessment needs.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <h5>Smart Examination System</h5>
+                    <p>
+                        Experience structured examinations with timed
+                        sessions, automatic submission and organized
+                        assessment workflows.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE EXAMSPHERE -->
+<section id="why-us">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="section-label">WHY EXAMSPHERE</span>
+                <h2 class="section-heading">
+                    Built Around Better Learning and Assessment.
+                </h2>
+
+                <p class="section-description mb-4">
+                    We believe technology should make education and
+                    examinations easier to access, manage and experience.
+                </p>
+
+                <div class="why-item">
+                    <i class="fas fa-laptop"></i>
+                    <div>
+                        <h6>Accessible Digital Learning</h6>
+                        <p>Access examination and preparation tools through a digital platform.</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h6>Efficient Examination Management</h6>
+                        <p>Organize examinations with structured workflows and time management.</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h6>Multiple User Categories</h6>
+                        <p>Bring students, teachers, institutions and organizations together.</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <div>
+                        <h6>Performance Insights</h6>
+                        <p>Support learning through examination results and performance evaluation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <div class="exam-card">
+                        <h5 class="fw-bold mb-4">The ExamSphere Experience</h5>
+
+                        <div class="d-flex gap-3 align-items-center mb-4">
+                            <div class="about-icon mb-0">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Learn and Practise</h6>
+                                <small class="text-muted">Build knowledge and confidence.</small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 align-items-center mb-4">
+                            <div class="about-icon mb-0">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Take Assessments</h6>
+                                <small class="text-muted">Participate in organized examinations.</small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 align-items-center">
+                            <div class="about-icon mb-0">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Track Progress</h6>
+                                <small class="text-muted">Evaluate and improve performance.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CORE VALUES -->
+<section class="values-section" id="values">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-label">OUR CORE VALUES</span>
+            <h2 class="section-heading">The Principles That Drive Us.</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <div class="value-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h6>Innovation</h6>
+                    <p>We embrace technology to improve educational experiences.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="value-card">
+                    <i class="fas fa-shield-halved"></i>
+                    <h6>Integrity</h6>
+                    <p>We value fairness, honesty and responsible assessment.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="value-card">
+                    <i class="fas fa-universal-access"></i>
+                    <h6>Accessibility</h6>
+                    <p>We aim to make digital assessment more accessible.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="value-card">
+                    <i class="fas fa-star"></i>
+                    <h6>Excellence</h6>
+                    <p>We continuously work towards better learning solutions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Your Learning Journey Starts Here.</h2>
+            <p>
+                Join ExamSphere and experience a smarter approach to
+                learning, practising and digital examinations.
+            </p>
+            <a href="/accounts/login/" class="btn-white">
+                Get Started <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <h5><i class="fas fa-graduation-cap me-2"></i>ExamSphere</h5>
+                <p class="mt-3" style="max-width:350px;line-height:1.9">
+                    Empowering students, teachers and institutions through
+                    smarter digital examination and learning solutions.
+                </p>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h6 class="mb-4">Quick Links</h6>
+                <a href="/">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#values">Our Values</a>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h6 class="mb-4">Our Platform</h6>
+                <a href="/accounts/login/">College Students</a>
+                <a href="/accounts/login/">JAMB Preparation</a>
+                <a href="/accounts/login/">Teachers</a>
+                <a href="/accounts/login/">Institutions</a>
+            </div>
+
+            <div class="col-lg-3">
+                <h6 class="mb-4">Get in Touch</h6>
+                <p class="small">
+                    Have questions about ExamSphere? We'd love to hear from you.
+                </p>
+                <a href="mailto:support@examsphere.com">
+                    <i class="fas fa-envelope me-2"></i>Contact Support
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom text-center">
+            &copy; {% now "Y" %} ExamSphere. All rights reserved.
+            Built to make examinations smarter.
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

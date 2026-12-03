@@ -16,8 +16,8 @@ class QuestionInline(admin.StackedInline):
 
 @admin.register(Exam)
 class ExamAdmin(admin.ModelAdmin):
-    list_display = ('title', 'teacher', 'subject', 'is_published', 'start_time', 'end_time', 'question_count')
-    list_filter = ('is_published', 'subject')
+    list_display = ('title', 'teacher', 'code', 'is_published', 'start_time', 'end_time', 'question_count')
+    list_filter = ('is_published', 'code')
     search_fields = ('title', 'teacher__username')
     inlines = [QuestionInline]
 

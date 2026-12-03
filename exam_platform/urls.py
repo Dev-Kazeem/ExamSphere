@@ -6,6 +6,8 @@ from django.conf import settings
 from django.conf.urls.static import static
 from core import error_views
 
+from django.views.generic import TemplateView
+
 from . import views
 #from jamb_tutor import views as jamb_views
 
@@ -22,6 +24,7 @@ urlpatterns = [
     # Main pages
     path('', views.Home, name="home"),
     path('contact', views.contact_view, name='contact'),
+    path('about/', TemplateView.as_view(template_name='pages/about.html'), name='about'),
 
     # jamb tutor
     path('jamb/', include('jamb_tutor.urls')),

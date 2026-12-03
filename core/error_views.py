@@ -1,7 +1,8 @@
 import logging
 
+from django.contrib.sessions.exceptions import SessionInterrupted
 from django.http import HttpResponseBadRequest, HttpResponseServerError, JsonResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.template.loader import render_to_string
 
 logger = logging.getLogger(__name__)
@@ -35,6 +36,11 @@ def csrf_failure(request, reason=''):
 
 
 def error_400(request, exception=None):
+    if isinstance(exception, SessionInterrupted):
+    # Two requests used the same session at once (a double-clicked Log in button).
+    # The first already signed the user in, so go to the dashboard; if they aren't
+    # signed in, the dashboard sends them to the login page.
+       return redirect('accounts:dashboard')
     if _wants_json(request):
         return JsonResponse({'detail': 'Bad request.'}, status=400)
     return HttpResponseBadRequest(render_to_string('errors/400.html'))
