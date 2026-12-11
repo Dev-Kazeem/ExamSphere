@@ -50,18 +50,20 @@ def user_has_access(user):
 # --------------------------------------------------------------------------
 def start_checkout(request, plan):
     """Create a pending subscription and a Flutterwave payment link. Returns (link, error)."""
+    user = request.user
+    email = (user.email or '').strip()
+    if not email:
+        return '', "Your account has no email address. Add one to your profile, then try again."
+
     sub = JambSubscription.objects.create(
-        user=request.user, plan=plan, amount=plan.price, currency=plan.currency
+        user=user, plan=plan, amount=plan.price, currency=plan.currency
     )
     payload = {
         'tx_ref': sub.tx_ref,
         'amount': str(plan.price),
         'currency': plan.currency,
         'redirect_url': request.build_absolute_uri(reverse('jamb_tutor:subscribe_verify')),
-        'customer': {
-            'email': request.user.email,
-            'name': request.user.get_full_name() or request.user.username,
-        },
+        'customer': {'email': email, 'name': user.get_full_name() or user.username},
         'customizations': {'title': f"JAMB Tutor: {plan.name}"},
     }
     try:
@@ -74,11 +76,10 @@ def start_checkout(request, plan):
     if body.get('status') == 'success' and (body.get('data') or {}).get('link'):
         return body['data']['link'], ''
 
-    logger.warning('Flutterwave refused to create a payment link: %s', body.get('message'))
+    logger.warning('Flutterwave refused to create a payment link: %s', body)
     sub.status = Status.FAILED
     sub.save(update_fields=['status'])
     return '', "We couldn't start the payment. Please try again in a moment."
-
 
 # --------------------------------------------------------------------------
 # Confirmation
@@ -96,10 +97,12 @@ def fetch_transaction(*, transaction_id=None, tx_ref=None):
         logger.exception('Could not reach Flutterwave to verify a payment')
         return None
     if body.get('status') != 'success':
-        logger.warning('Flutterwave verify returned %s: %s', response.status_code, body.get('message'))
+        message = str(body.get('message', ''))
+        if message.lower().startswith('no transaction'):
+            logger.info('No Flutterwave transaction yet for %s', tx_ref or transaction_id)
+        else:
+            logger.warning('Flutterwave verify returned %s: %s', response.status_code, message)
         return None
-    return body.get('data') or None
-
 
 def activate_if_paid(sub, data):
     """Mark the subscription PAID only if Flutterwave's record genuinely matches it."""
@@ -149,7 +152,7 @@ def reconcile_pending(user):
     """Repair payments whose redirect or webhook never arrived. Returns how many were activated."""
     since = timezone.now() - timedelta(days=3)
     pending = JambSubscription.objects.filter(
-        user=user, status__in=[Status.PENDING, Status.FAILED], created_at__gte=since
+        user=user, status=Status.PENDING, created_at__gte=since
     ).select_related('plan')[:3]
     return sum(1 for sub in pending if activate_if_paid(sub, fetch_transaction(tx_ref=sub.tx_ref)))
 

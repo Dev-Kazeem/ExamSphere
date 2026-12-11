@@ -24,7 +24,7 @@ urlpatterns = [
     # Main pages
     path('', views.Home, name="home"),
     path('contact', views.contact_view, name='contact'),
-    path('about/', TemplateView.as_view(template_name='pages/about.html'), name='about'),
+    path('about', views.about_view, name='about'),
 
     # jamb tutor
     path('jamb/', include('jamb_tutor.urls')),

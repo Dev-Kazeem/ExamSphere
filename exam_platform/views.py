@@ -28,5 +28,5 @@ def contact_view(request):
     return render(request, 'contact.html', {'form': form})
 
 
-    def about(request):
-        return render(request,'about.html')
+def about_view(request):
+    return render(request,'about.html')

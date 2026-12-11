@@ -398,7 +398,7 @@ def teacher_send(request):
 @jamb_student_required
 def subscribe(request):
     activated = billing.reconcile_pending(request.user) if JambSubscription.objects.filter(
-        user=request.user, status__in=[JambSubscription.Status.PENDING, JambSubscription.Status.FAILED]
+        user=request.user, status=JambSubscription.Status.PENDING
     ).exists() else 0
     if activated:
         messages.success(request, "We found your payment. Your subscription is now active.")

@@ -105,27 +105,33 @@ def verify_payment(request):
 @csrf_exempt
 @require_POST
 def flutterwave_webhook(request):
+    
+    # 1. Check the request really comes from Flutterwave (leave this as it is)
     signature = request.headers.get("verif-hash", "")
     secret = settings.FLUTTERWAVE_WEBHOOK_SECRET
     if not secret or not hmac.compare_digest(signature, secret):
         return HttpResponse(status=401)
 
+    # 2. Read the JSON body (leave this as it is)
     try:
         payload = json.loads(request.body)
     except ValueError:
         return HttpResponse(status=400)
 
     data = payload.get("data") or {}
+
+    # 3. NEW: JAMB Tutor payments have references that start with "jt-"
     if str(data.get("tx_ref", "")).startswith("jt-"):
         from jamb_tutor.billing import handle_flutterwave_event
         handle_flutterwave_event(data)
         return JsonResponse({"status": "ok"})
-    
+
+    # 4. Your existing semester-payment code continues unchanged below
     sub = subscription_for_ref(data.get("tx_ref"))
     if sub and data.get("id"):
-        # Don't trust the webhook body; confirm with Flutterwave by transaction id.
         activate_if_paid(sub, fetch_transaction(transaction_id=data["id"]))
-    return JsonResponse({"status": "ok"})  # always 200 so Flutterwave doesn't retry forever
+    return JsonResponse({"status": "ok"})
+
 
 
 
