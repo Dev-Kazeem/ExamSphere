@@ -11,7 +11,7 @@
         <div class="card h-100 shadow-sm">
             <div class="card-body cardshadow">
                 <h5>{{ item.exam.title }}</h5>
-                <p class="text-muted mb-1">{{ item.exam.subject|default:"General" }}</p>
+                <p class="text-muted mb-1">{{ item.exam.code|default:"General" }}</p>
                 <p class="mb-1"><i class="bi bi-clock"></i> {{ item.exam.duration_minutes }} minutes &middot; {{ item.exam.num_questions }} questions</p>
                 <p class="mb-1"><small class="text-muted">Closes {{ item.exam.end_time|date:"M d, Y H:i" }}</small></p>
                 <p class="mb-3"><small>Attempts used: {{ item.attempts_used }} / {{ item.exam.max_attempts }}</small></p>
